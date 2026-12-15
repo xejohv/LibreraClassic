@@ -1,0 +1,63 @@
+<!doctype html>
+<html class="mobile android linux js">
+    <head>
+        <title>AnkiDroid Flashcard</title>
+        <meta charset="utf-8">
+        <!--
+          设备 WebView 是 Android 8 的系统定版（Chromium 70），比 AnkiDroid 要求的 85 老。
+          卡面渲染、答题流程都正常，只缺几个较新的 JS 内建对象，这里就地补上，
+          免得后加载的 backend 脚本抛 ReferenceError。
+        -->
+        <script>
+        (function () {
+            var g = typeof window !== "undefined" ? window : this;
+            function define(name, value) {
+                if (typeof g[name] === "undefined") {
+                    try {
+                        Object.defineProperty(g, name, { value: value, writable: true, configurable: true });
+                    } catch (e) {
+                        g[name] = value;
+                    }
+                }
+            }
+            // Chromium 71
+            define("globalThis", g);
+            // Chromium 73
+            if (typeof Object.fromEntries !== "function") {
+                Object.fromEntries = function (entries) {
+                    var obj = {};
+                    for (var i = 0; i < entries.length; i++) { obj[entries[i][0]] = entries[i][1]; }
+                    return obj;
+                };
+            }
+            // Chromium 85
+            if (typeof String.prototype.replaceAll !== "function") {
+                String.prototype.replaceAll = function (pattern, replacement) {
+                    if (pattern instanceof RegExp) {
+                        if (!pattern.global) { throw new TypeError("replaceAll called with a non-global RegExp"); }
+                        return this.replace(pattern, replacement);
+                    }
+                    return this.split(String(pattern)).join(String(replacement));
+                };
+            }
+        })();
+        </script>
+        <link rel="stylesheet" type="text/css" href="file:///android_asset/flashcard.css">
+        <link rel="stylesheet" type="text/css" href="file:///android_asset/mathjax/mathjax.css">
+        <style>
+        ::style::
+        </style>
+        <link rel="stylesheet" type="text/css" href="file:///android_asset/backend/css/reviewer_extras.css">
+        ::script::
+        <script>if (typeof globalThis === "undefined") { window.globalThis = window; }</script>
+        <script src="file:///android_asset/backend/js/jquery.min.js"> </script>
+        <script src="file:///android_asset/scripts/card.js" type="text/javascript"> </script>
+        <script src="file:///android_asset/scripts/js-api.js" type="text/javascript"> </script>
+        <script src="file:///android_asset/backend/js/reviewer_extras_bundle.js"> </script>
+    </head>
+    <body class="::class::">
+        <div id="content" dir="auto">
+        ::content::
+        </div>
+    </body>
+</html>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
+<!-- PodClassic：牌组页工具栏只有三样东西——搜索、撤销、更多。
+     "更多"点开后弹大字号列表：检查媒体 / 卡片浏览器 / 导入 / 导出。
+     这里刻意不放任何 showAsAction=never 的隐藏项：
+     只要菜单里还留着非动作项，系统就会在右边再画一组三点，
+     屏幕上于是出现两个"更多"，其中第一个还点不动。 -->
+<menu xmlns:tools="http://schemas.android.com/tools"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:ankidroid="http://schemas.android.com/apk/res-auto"
+    >
+    <item
+        android:id="@+id/deck_picker_action_filter"
+        android:icon="@drawable/ic_search_white"
+        android:title="@string/search_decks"
+        android:visible="false"
+        ankidroid:actionViewClass="com.ichi2.ui.AccessibleSearchView"
+        ankidroid:showAsAction="always|collapseActionView"/>
+    <item
+        android:id="@+id/action_undo"
+        android:icon="@drawable/ic_undo_white"
+        android:visible="false"
+        ankidroid:showAsAction="always"
+        tools:title="Undo X"/>
+    <item
+        android:id="@+id/pod_more"
+        android:icon="@drawable/ic_more_vertical"
+        android:title="@string/pod_menu_more"
+        ankidroid:showAsAction="always"/>
+</menu>

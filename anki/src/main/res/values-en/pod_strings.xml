@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PodClassic customization: strings for the Review (AnkiDroid) module -->
+<resources>
+    <string name="pod_anki_title">Review</string>
+    <string name="pod_nav_decks">Decks</string>
+    <string name="pod_nav_stats">Statistics</string>
+    <string name="pod_nav_settings">Settings</string>
+    <string name="pod_nav_music">Back to Music</string>
+    <string name="pod_nav_subtitle">PodClassic</string>
+
+    <!-- Statistics page -->
+    <string name="pod_stats_title">Statistics</string>
+    <string name="pod_stats_today">Today</string>
+    <string name="pod_stats_reviewed">Reviewed</string>
+    <string name="pod_stats_time">Time</string>
+    <string name="pod_stats_accuracy">Accuracy</string>
+    <string name="pod_stats_due_current">Due (current deck)</string>
+    <string name="pod_stats_new">New</string>
+    <string name="pod_stats_learning">Learning</string>
+    <string name="pod_stats_review">To review</string>
+    <string name="pod_stats_by_deck">By deck</string>
+    <string name="pod_stats_no_deck">No decks</string>
+    <string name="pod_stats_total">Collection</string>
+    <string name="pod_stats_cards">Cards</string>
+    <string name="pod_stats_notes">Notes</string>
+    <string name="pod_stats_decks">Decks</string>
+    <string name="pod_stats_failed">Failed to load</string>
+    <string name="pod_stats_cards_count">%1$d cards</string>
+    <string name="pod_stats_due_line">New %1$d · Learn %2$d · Rev %3$d</string>
+    <string name="pod_stats_duration_min_sec">%1$d min %2$d s</string>
+    <string name="pod_stats_duration_sec">%1$d s</string>
+    <string name="pod_stats_duration_zero">0 min</string>
+    <string name="pod_studied_today">%1$d reviewed today · %2$s</string>
+    <string name="pod_menu_import">Import</string>
+    <string name="pod_menu_export">Export</string>
+    <string name="pod_menu_check_media">Check media</string>
+    <string name="pod_menu_more">More</string>
+    <string name="pod_settings_appearance">Appearance &amp; display</string>
+    <string name="pod_show_audio_buttons">Pronunciation buttons</string>
+    <string name="pod_show_audio_buttons_summ">Show a play button on both sides of cards that have audio</string>
+    <string name="pod_import_title">Import</string>
+    <string name="pod_import_resume">The import may already be finished — go back and check your decks.</string>
+    <string name="pod_import_no_path">No file path was provided for the import.</string>
+    <string name="pod_import_running">Importing “%1$s”\n\nLarge files can take a minute or two — please do not leave.</string>
+    <string name="pod_import_done">Import complete</string>
+    <string name="pod_import_new">%1$d new cards</string>
+    <string name="pod_import_updated">%1$d updated cards</string>
+    <string name="pod_import_duplicate">%1$d duplicates skipped</string>
+    <string name="pod_import_conflict">%1$d conflicting cards</string>
+    <string name="pod_import_missing_notetype">%1$d missing note types</string>
+    <string name="pod_import_missing_deck">%1$d missing decks</string>
+    <string name="pod_import_failed">Import failed</string>
+</resources>

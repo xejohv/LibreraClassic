@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PodClassic 定制：背诵模块的界面文案 -->
+<resources>
+    <string name="pod_anki_title">背诵</string>
+    <string name="pod_nav_decks">牌组</string>
+    <string name="pod_nav_stats">统计</string>
+    <string name="pod_nav_settings">设置</string>
+    <string name="pod_nav_music">返回音乐</string>
+    <string name="pod_nav_subtitle">PodClassic</string>
+
+    <!-- 统计页 -->
+    <string name="pod_stats_title">统计</string>
+    <string name="pod_stats_today">今日</string>
+    <string name="pod_stats_reviewed">已学</string>
+    <string name="pod_stats_time">用时</string>
+    <string name="pod_stats_accuracy">正确率</string>
+    <string name="pod_stats_due_current">待学（当前牌组）</string>
+    <string name="pod_stats_new">新卡</string>
+    <string name="pod_stats_learning">学习中</string>
+    <string name="pod_stats_review">待复习</string>
+    <string name="pod_stats_by_deck">各牌组</string>
+    <string name="pod_stats_no_deck">没有牌组</string>
+    <string name="pod_stats_total">集合总量</string>
+    <string name="pod_stats_cards">卡片</string>
+    <string name="pod_stats_notes">笔记</string>
+    <string name="pod_stats_decks">牌组</string>
+    <string name="pod_stats_failed">读取失败</string>
+    <string name="pod_stats_cards_count">%1$d 张</string>
+    <string name="pod_stats_due_line">新 %1$d · 学 %2$d · 复 %3$d</string>
+    <string name="pod_stats_duration_min_sec">%1$d 分 %2$d 秒</string>
+    <string name="pod_stats_duration_sec">%1$d 秒</string>
+    <string name="pod_stats_duration_zero">0 分钟</string>
+    <string name="pod_studied_today">今天学了 %1$d 张 · %2$s</string>
+    <string name="pod_menu_import">导入</string>
+    <string name="pod_menu_export">导出</string>
+    <string name="pod_menu_check_media">检查媒体</string>
+    <string name="pod_menu_more">更多</string>
+    <string name="pod_settings_appearance">外观与显示</string>
+    <string name="pod_show_audio_buttons">发音按钮</string>
+    <string name="pod_show_audio_buttons_summ">卡片带音频时，正面和背面都显示播放键</string>
+    <string name="pod_import_title">导入</string>
+    <string name="pod_import_resume">导入可能已经完成，请返回查看牌组。</string>
+    <string name="pod_import_no_path">没有收到要导入的文件路径。</string>
+    <string name="pod_import_running">正在导入「%1$s」\n\n文件较大时可能需要一两分钟，请不要退出。</string>
+    <string name="pod_import_done">导入完成</string>
+    <string name="pod_import_new">新增 %1$d 张卡片</string>
+    <string name="pod_import_updated">更新 %1$d 张卡片</string>
+    <string name="pod_import_duplicate">重复跳过 %1$d 张卡片</string>
+    <string name="pod_import_conflict">冲突 %1$d 张卡片</string>
+    <string name="pod_import_missing_notetype">缺少笔记类型 %1$d 条</string>
+    <string name="pod_import_missing_deck">缺少牌组 %1$d 条</string>
+    <string name="pod_import_failed">导入失败</string>
+</resources>

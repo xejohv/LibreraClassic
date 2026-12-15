@@ -1,0 +1,147 @@
+// AnkiDroid 主体（原 :AnkiDroid 应用模块），现在是库：不再有自己的 applicationId、
+// 不再有启动图标，界面由 PodClassic 侧栏拉起。
+plugins {
+    id 'com.android.library' version '9.0.0'
+    id 'org.jetbrains.kotlin.android' version '2.4.21'
+    id 'org.jetbrains.kotlin.plugin.parcelize' version '2.4.21'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.4.21'
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.4.21'
+}
+
+android {
+    namespace 'com.ichi2.anki'
+    compileSdk 37
+
+    defaultConfig {
+        minSdk 26
+
+        // Anki 的所有组件跑独立进程：播放器冷启动不被题库后端拖累，Anki 崩溃也不带崩音乐
+        manifestPlaceholders = [ankiProcess: ':anki']
+
+        buildConfigField "Boolean", "CI", "false"
+        buildConfigField "String", "ACRA_URL", '"https://ankidroid.org/acra/report"'
+        buildConfigField "String", "BACKEND_VERSION", '"0.1.68-anki26.05"'
+        buildConfigField "Boolean", "ENABLE_LEAK_CANARY", "false"
+        buildConfigField "String", "GIT_COMMIT_HASH", '"podclassic"'
+        buildConfigField "long", "BUILD_TIME", "0L"
+        buildConfigField "Boolean", "SHOW_DONATE_LINKS", "false"
+        buildConfigField "String", "ANALYTICS_API_KEY", '""'
+        buildConfigField "String", "FLAVOR", '"podclassic"'
+        buildConfigField "String", "VERSION_NAME", '"1.51-dev"'
+
+        // AnkiDroid 的启动图标前景色本来由构建脚本生成，这里补回来，否则图标 XML 引用不到颜色
+        resValue 'color', 'anki_foreground_icon_color_0', '#FF29B6F6'
+        resValue 'color', 'anki_foreground_icon_color_1', '#FF0288D1'
+    }
+
+    buildFeatures {
+        buildConfig true
+        aidl true
+        viewBinding true
+        compose true
+        resValues true
+        shaders false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        encoding = 'UTF-8'
+        coreLibraryDesugaringEnabled true
+    }
+
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+        checkDependencies false
+    }
+
+    buildTypes {
+        debug {}
+        release {}
+        pod {}
+    }
+}
+
+dependencies {
+    compileOnly 'com.google.auto.service:auto-service-annotations:1.1.1'
+    implementation 'androidx.media3:media3-exoplayer:1.11.0'
+    implementation 'androidx.media3:media3-ui:1.11.0'
+    implementation 'androidx.media3:media3-exoplayer-dash:1.11.0'
+    implementation project(':anki-base')
+    implementation project(':anki-base-android')
+    implementation project(':anki-compat')
+    implementation project(':anki-libanki')
+    // api：app 的 BaseApplication 继承 AnkiDroidApp，需要看到它的父类型
+    api project(':anki-ui')
+    implementation project(':anki-api')
+    implementation project(':anki-vbpd')
+    implementation project(':anki-widgets')
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.1.5'
+
+    implementation 'androidx.work:work-runtime-ktx:2.11.2'
+    implementation 'androidx.activity:activity:1.12.4'
+    implementation 'androidx.activity:activity-compose:1.12.4'
+    implementation platform('androidx.compose:compose-bom:2026.06.01')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.10.0'
+    implementation 'androidx.lifecycle:lifecycle-process:2.10.0'
+    implementation 'androidx.annotation:annotation:1.10.0'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'androidx.browser:browser:1.10.0'
+    implementation 'androidx.core:core-ktx:1.17.0'
+    implementation 'androidx.draganddrop:draganddrop:1.0.0'
+    implementation 'androidx.exifinterface:exifinterface:1.4.2'
+    implementation 'androidx.fragment:fragment-ktx:1.9.0'
+    implementation 'androidx.preference:preference-ktx:1.2.1'
+    implementation 'androidx.profileinstaller:profileinstaller:1.4.1'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+    implementation 'androidx.sqlite:sqlite-framework:2.7.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
+    implementation 'androidx.viewpager2:viewpager2:1.1.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
+    implementation 'androidx.webkit:webkit:1.16.0'
+    implementation 'com.google.android.material:material:1.14.0'
+
+    implementation 'com.vanniktech:android-image-cropper:4.7.0'
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
+    implementation 'com.squareup:seismic:1.0.3'
+    implementation 'com.google.protobuf:protobuf-kotlin-lite:4.36.1'
+    implementation 'io.github.david-allison:anki-android-backend:0.1.68-anki26.05'
+    implementation 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0'
+
+    implementation 'org.apache.commons:commons-compress:1.28.0'
+    implementation 'org.apache.commons:commons-collections4:4.6.0'
+    implementation 'commons-io:commons-io:2.22.0'
+    implementation 'com.squareup.okhttp3:okhttp:5.4.0'
+    implementation 'com.arcao:slf4j-timber:3.1'
+    implementation 'com.jakewharton.timber:timber:5.0.1'
+    implementation 'org.jsoup:jsoup:1.23.2'
+    implementation 'com.github.zafarkhaja:java-semver:0.10.2'
+    implementation 'com.drakeet.drawer:drawer:1.0.3'
+    implementation 'com.github.skydoves:colorpickerview:2.4.0'
+    implementation 'com.github.ByteHamster:SearchPreference:2.7.3'
+    implementation 'org.jetbrains.kotlin:kotlin-reflect:2.4.21'
+
+    implementation 'ch.acra:acra-limiter:5.13.1'
+    implementation 'ch.acra:acra-toast:5.13.1'
+    implementation 'ch.acra:acra-dialog:5.13.1'
+    implementation 'ch.acra:acra-http:5.13.1'
+    implementation 'io.github.criticalay:google-analytics-kt:1.2.1'
+    implementation 'com.squareup.leakcanary:leakcanary-android:2.14'
+}
+
+// 内置 Kotlin 下把编译参数补齐：Anki 源码用到了实验性的 context parameters，
+// 并统一 JVM 目标为 17（module 的 compileOptions 已是 17）。
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        freeCompilerArgs.addAll('-Xcontext-parameters', '-Xjvm-default=all')
+    }
+}

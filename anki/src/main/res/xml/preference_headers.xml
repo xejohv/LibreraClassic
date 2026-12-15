@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+~ Copyright (c) 2015 Timothy Rae <perceptualchaos2@gmail.com>
+~
+~ This program is free software; you can redistribute it and/or modify it under
+~ the terms of the GNU General Public License as published by the Free Software
+~ Foundation; either version 3 of the License, or (at your option) any later
+~ version.
+~
+~ This program is distributed in the hope that it will be useful, but WITHOUT ANY
+~ WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+~ PARTICULAR PURPOSE. See the GNU General Public License for more details.
+~
+~ You should have received a copy of the GNU General Public License along with
+~ this program.  If not, see <http://www.gnu.org/licenses/>.
+-->
+
+<!-- PodClassic：设置只留两页。
+     这台设备就一件事——背单词。同步、通知、复习提醒、配置档案、备份策略、
+     手势按键映射这些东西对一个离线单机用户全是负担，一级入口已经全部去掉。
+     显示相关集中在「外观与显示」，排障开关在「高级」。 -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:title="@string/settings"
+    tools:context=".preferences.HeaderFragment">
+
+    <com.ichi2.preferences.HeaderPreference
+        android:fragment="com.ichi2.anki.preferences.AppearanceSettingsFragment"
+        android:key="@string/pref_appearance_screen_key"
+        android:title="@string/pod_settings_appearance"
+        android:icon="@drawable/ic_color_lens_white_24dp"
+        app:summaryEntries="@array/appearance_summary_entries">
+    </com.ichi2.preferences.HeaderPreference>
+
+    <com.ichi2.preferences.HeaderPreference
+        android:fragment="com.ichi2.anki.preferences.AdvancedSettingsFragment"
+        android:key="@string/pref_advanced_screen_key"
+        android:title="@string/pref_cat_advanced"
+        android:icon="@drawable/ic_tune_white"
+        app:summaryEntries="@array/advanced_summary_entries">
+    </com.ichi2.preferences.HeaderPreference>
+</PreferenceScreen>

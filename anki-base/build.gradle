@@ -1,0 +1,48 @@
+// AnkiDroid 的基础层（原 :common，纯 JVM 代码）。并进来以后统一做 Android 库，
+// 这样整包只有一个 Kotlin 编译器，不必为它单独引 JVM 插件。
+plugins {
+    id 'com.android.library' version '9.0.0'
+    id 'org.jetbrains.kotlin.android' version '2.4.21'
+}
+
+android {
+    namespace 'com.ichi2.anki.common'
+    compileSdk 37
+
+    defaultConfig {
+        minSdk 26
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        encoding = 'UTF-8'
+    }
+
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+        checkDependencies false
+    }
+
+    buildTypes {
+        debug {}
+        release {}
+        pod {}
+    }
+}
+
+dependencies {
+    implementation 'androidx.annotation:annotation:1.10.0'
+    implementation 'org.slf4j:slf4j-api:2.0.17'
+}
+
+// 内置 Kotlin 下把编译参数补齐：Anki 源码用到了实验性的 context parameters，
+// 并统一 JVM 目标为 17（module 的 compileOptions 已是 17）。
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        freeCompilerArgs.addAll('-Xcontext-parameters', '-Xjvm-default=all')
+    }
+}

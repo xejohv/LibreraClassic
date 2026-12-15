@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PodClassic 定制：背诵模块的界面文案（日语） -->
+<resources>
+    <string name="pod_anki_title">暗記</string>
+    <string name="pod_nav_decks">デッキ</string>
+    <string name="pod_nav_stats">統計</string>
+    <string name="pod_nav_settings">設定</string>
+    <string name="pod_nav_music">音楽に戻る</string>
+    <string name="pod_nav_subtitle">PodClassic</string>
+
+    <!-- 統計ページ -->
+    <string name="pod_stats_title">統計</string>
+    <string name="pod_stats_today">今日</string>
+    <string name="pod_stats_reviewed">学習済み</string>
+    <string name="pod_stats_time">所要時間</string>
+    <string name="pod_stats_accuracy">正答率</string>
+    <string name="pod_stats_due_current">要学習（現在のデッキ）</string>
+    <string name="pod_stats_new">新規</string>
+    <string name="pod_stats_learning">学習中</string>
+    <string name="pod_stats_review">復習待ち</string>
+    <string name="pod_stats_by_deck">デッキ別</string>
+    <string name="pod_stats_no_deck">デッキなし</string>
+    <string name="pod_stats_total">コレクション合計</string>
+    <string name="pod_stats_cards">カード</string>
+    <string name="pod_stats_notes">ノート</string>
+    <string name="pod_stats_decks">デッキ</string>
+    <string name="pod_stats_failed">読み込み失敗</string>
+    <string name="pod_stats_cards_count">%1$d 枚</string>
+    <string name="pod_stats_due_line">新 %1$d · 学 %2$d · 復 %3$d</string>
+    <string name="pod_stats_duration_min_sec">%1$d 分 %2$d 秒</string>
+    <string name="pod_stats_duration_sec">%1$d 秒</string>
+    <string name="pod_stats_duration_zero">0 分</string>
+    <string name="pod_studied_today">今日 %1$d 枚 · %2$s</string>
+    <string name="pod_menu_import">インポート</string>
+    <string name="pod_menu_export">エクスポート</string>
+    <string name="pod_menu_check_media">メディアをチェック</string>
+    <string name="pod_menu_more">その他</string>
+    <string name="pod_settings_appearance">外観と表示</string>
+    <string name="pod_show_audio_buttons">発音ボタン</string>
+    <string name="pod_show_audio_buttons_summ">音声のあるカードは表裏どちらにも再生ボタンを表示します</string>
+    <string name="pod_import_title">インポート</string>
+    <string name="pod_import_resume">インポートは既に完了している可能性があります。戻ってデッキを確認してください。</string>
+    <string name="pod_import_no_path">インポートするファイルのパスを受け取れませんでした。</string>
+    <string name="pod_import_running">「%1$s」をインポートしています\n\nファイルが大きい場合は 1〜2 分かかることがあります。終了しないでください。</string>
+    <string name="pod_import_done">インポート完了</string>
+    <string name="pod_import_new">新規 %1$d 枚</string>
+    <string name="pod_import_updated">更新 %1$d 枚</string>
+    <string name="pod_import_duplicate">重複でスキップ %1$d 枚</string>
+    <string name="pod_import_conflict">競合 %1$d 枚</string>
+    <string name="pod_import_missing_notetype">ノートタイプ不足 %1$d 件</string>
+    <string name="pod_import_missing_deck">デッキ不足 %1$d 件</string>
+    <string name="pod_import_failed">インポート失敗</string>
+</resources>

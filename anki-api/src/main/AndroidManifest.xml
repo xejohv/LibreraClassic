@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 只是对外暴露数据库的读写权限；application 的身份属性（label/allowBackup/icon）一律交给 :app 决定，
+         否则和 PodClassic 自己的清单冲突。 -->
+    <uses-permission android:name="com.ichi2.anki.permission.READ_WRITE_DATABASE"/>
+    <application />
+</manifest>

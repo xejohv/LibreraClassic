@@ -1,0 +1,52 @@
+// 原 :vbpd —— viewBinding 属性委托，AnkiDroid 的界面大量使用。
+plugins {
+    id 'com.android.library' version '9.0.0'
+    id 'org.jetbrains.kotlin.android' version '2.4.21'
+}
+
+android {
+    namespace 'dev.androidbroadcast.vbpd'
+    compileSdk 37
+
+    defaultConfig {
+        minSdk 26
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        encoding = 'UTF-8'
+    }
+
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+        checkDependencies false
+    }
+
+    buildTypes {
+        debug {}
+        release {}
+        pod {}
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.17.0'
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+}
+
+// 内置 Kotlin 下把编译参数补齐：Anki 源码用到了实验性的 context parameters，
+// 并统一 JVM 目标为 17（module 的 compileOptions 已是 17）。
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        freeCompilerArgs.addAll('-Xcontext-parameters', '-Xjvm-default=all')
+    }
+}

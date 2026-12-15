@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+  -->
+
+<!-- PodClassic：高级只剩一个开关——软件渲染。
+     换集合目录、重置语言、双击滚动、输入框兼容、媒体导入白名单、模板录音、
+     固定端口、插件 API、第三方应用、TTS 这一大串，对离线单机背单词都是负担，
+     已经连同代码一起删掉。软件渲染留着，卡片真显示异常时还能救一次。 -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/pref_cat_advanced"
+    android:key="@string/pref_advanced_screen_key">
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="@string/disable_hardware_render_key"
+        android:summary="@string/software_render_summ"
+        android:title="@string/software_render" />
+</PreferenceScreen>

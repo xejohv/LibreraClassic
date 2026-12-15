@@ -1,0 +1,55 @@
+// 原 :api，第三方访问题库的 ContentProvider 契约。合并后不再对外发布，只留契约本身。
+plugins {
+    id 'com.android.library' version '9.0.0'
+    id 'org.jetbrains.kotlin.android' version '2.4.21'
+}
+
+android {
+    namespace 'com.ichi2.anki.api'
+    compileSdk 37
+
+    defaultConfig {
+        minSdk 26
+        buildConfigField "String", "READ_WRITE_PERMISSION", "\"com.ichi2.anki.permission.READ_WRITE_DATABASE\""
+        buildConfigField "String", "AUTHORITY", "\"com.ichi2.anki.flashcards\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        encoding = 'UTF-8'
+    }
+
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+        checkDependencies false
+    }
+
+    buildTypes {
+        debug {
+            buildConfigField "String", "READ_WRITE_PERMISSION", "\"com.ichi2.anki.debug.permission.READ_WRITE_DATABASE\""
+            buildConfigField "String", "AUTHORITY", "\"com.ichi2.anki.debug.flashcards\""
+        }
+        release {}
+        pod {}
+    }
+}
+
+dependencies {
+    implementation 'androidx.annotation:annotation:1.10.0'
+}
+
+// 内置 Kotlin 下把编译参数补齐：Anki 源码用到了实验性的 context parameters，
+// 并统一 JVM 目标为 17（module 的 compileOptions 已是 17）。
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+        freeCompilerArgs.addAll('-Xcontext-parameters', '-Xjvm-default=all')
+    }
+}

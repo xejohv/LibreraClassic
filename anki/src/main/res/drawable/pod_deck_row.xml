@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PodClassic 定制：牌组行（iOS 风格白底 + 细分割线 + 按压高亮） -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#334C4020">
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="#FFFFFF" />
+                </shape>
+            </item>
+            <item android:gravity="bottom" android:height="1dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="#E0DCC4" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</ripple>

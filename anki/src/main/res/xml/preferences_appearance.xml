@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ SPDX-License-Identifier: GPL-3.0-or-later
+  ~ SPDX-FileCopyrightText: Copyright (c) 2009 Nicolas Raoul <nicolas.raoul@gmail.com>
+  ~ SPDX-FileCopyrightText: Copyright (c) 2009 Edu Zamora <edu.zasu@gmail.com>
+  ~ SPDX-FileCopyrightText: Copyright (c) 2009 Jordi Chacon <jordi.chacon@gmail.com>
+  ~ SPDX-FileCopyrightText: Copyright (c) 2011 Norbert Nagold <norbert.nagold@gmail.com>
+  ~ SPDX-FileCopyrightText: Copyright (c) 2012 Kostas Spyropoulos <inigo.aldana@gmail.com>
+  ~ SPDX-FileCopyrightText: Copyright (c) 2014 Timothy Rae <perceptualchaos2@gmail.com>
+  -->
+
+<!-- PodClassic：外观与显示只留四项。
+     主题、壁纸、自定义按钮、全屏模式、答案按钮位置、预计时间、牌组标题这些
+     对"背单词"没有增益，反而让人先花十分钟研究设置。字号和发音按钮才是常用的。 -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:key="@string/pref_appearance_screen_key">
+    <com.ichi2.preferences.SliderPreference
+        android:key="@string/card_zoom_preference"
+        android:title="@string/card_zoom"
+        android:defaultValue="100"
+        android:valueFrom="10"
+        android:valueTo="300"
+        android:stepSize="10"
+        app:displayFormat="@string/percentage"/>
+    <SwitchPreferenceCompat
+        android:key="@string/show_large_answer_buttons_preference"
+        android:defaultValue="false"
+        android:summary="@string/show_large_answer_buttons_summ"
+        android:title="@string/show_large_answer_buttons"/>
+    <SwitchPreferenceCompat
+        android:key="@string/show_audio_play_buttons_key"
+        android:defaultValue="true"
+        android:summary="@string/pod_show_audio_buttons_summ"
+        android:title="@string/pod_show_audio_buttons"/>
+    <SwitchPreferenceCompat
+        android:key="@string/show_progress_preference"
+        android:summary="@string/show_progress_summ"
+        android:title="@string/show_progress"/>
+</PreferenceScreen>

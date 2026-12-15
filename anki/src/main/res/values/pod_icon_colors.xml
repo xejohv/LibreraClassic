@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PodClassic：AnkiDroid 的启动图标前景渐变色，原本由构建脚本 resValue 生成；
+     这里落成真实资源文件，避免单独打包资源时解析不到 -->
+<resources>
+    <color name="anki_foreground_icon_color_0">#FF8C8752</color>
+    <color name="anki_foreground_icon_color_1">#FF6B6539</color>
+</resources>
