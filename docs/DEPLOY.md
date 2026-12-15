@@ -8,7 +8,18 @@
 - 主 Activity：`io.github.xejohv.libreraclassic/io.github.xejohv.podclassicxzs.activity.MainActivity`（类名仍在 podclassicxzs 命名空间，安装包名已改为 libreraclassic）
 - 无障碍组件：`io.github.xejohv.libreraclassic/io.github.xejohv.podclassicxzs.gestures.GestureService`
 - 目标机型：SO-03J（docomo 版 Xperia XZs），Android 8.0，1080×1920，540dpi
-- 不需要 root，不需要解锁 BL
+- 不需要 root，不需要解锁 BL；除 `WRITE_SECURE_SETTINGS`（自动切输入法用）外不需要任何特殊授权
+
+## 0.0 最省事的一条命令
+
+已经有成品 APK 时，不用读这份手册：把 `dist/PodClassic-XZs-1.41.apk`、`deploy.ps1`（或 `deploy.sh`）放在同一目录，插线后执行
+
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy.ps1
+```
+
+它会依次完成：覆盖安装 → 授予 `WRITE_SECURE_SETTINGS` → 重新绑定无障碍服务 → 默认输入法复位中文 → 冷启动。
+下面第 1 章以后的内容是**从源码重建整包**时才需要看的。
 
 ---
 
