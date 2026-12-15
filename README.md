@@ -123,12 +123,15 @@ A single-APK retrofit that turns a **Sony Xperia XZs (SO-03J, docomo)** into an 
 
 ## 一键部署
 
-手机开 USB 调试、插线、授权本机，然后在解压目录里执行：
+手机开 USB 调试、插线、授权本机，然后把 **APK 和脚本放在同一个目录**执行：
 
 ```powershell
 # Windows
 powershell -ExecutionPolicy Bypass -File deploy.ps1
 ```
+
+APK 直接从这里下（Release 附件，28 MB）：
+<https://github.com/xejohv/LibreraClassic/releases/download/v1.41/PodClassic-XZs-1.41.apk>
 
 ```bash
 # macOS / Linux
@@ -263,12 +266,15 @@ Swipe gestures (home / recents / back), hold volume-down 1.2 s for home, notific
 
 ## One-shot deploy
 
-Enable USB debugging, plug in, authorise the computer, then in the unpacked folder:
+Enable USB debugging, plug in, authorise the computer, then put the **APK next to the script** and run:
 
 ```powershell
 # Windows
 powershell -ExecutionPolicy Bypass -File deploy.ps1
 ```
+
+Grab the APK from the release asset:
+<https://github.com/xejohv/LibreraClassic/releases/download/v1.41/PodClassic-XZs-1.41.apk>
 
 ```bash
 # macOS / Linux
@@ -342,12 +348,15 @@ Signing reads `local.properties` plus `podclassic.keystore`; neither is committe
 
 ## ワンコマンド導入
 
-USB デバッグを有効にし、ケーブルで接続して端末を許可したうえで、展開したフォルダで実行します。
+USB デバッグを有効にし、ケーブルで接続して端末を許可したうえで、**APK とスクリプトを同じフォルダ**に置いて実行します。
 
 ```powershell
 # Windows
 powershell -ExecutionPolicy Bypass -File deploy.ps1
 ```
+
+APK はリリースの添付ファイルから：
+<https://github.com/xejohv/LibreraClassic/releases/download/v1.41/PodClassic-XZs-1.41.apk>
 
 ```bash
 # macOS / Linux
