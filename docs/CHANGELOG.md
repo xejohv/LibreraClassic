@@ -3,6 +3,24 @@
 > 自 v1.42 起：每次发版递增 `versionName` 与 `versionCode`，并新建独立 tag，旧版本附件一律保留。
 > Since v1.42: every release bumps `versionName`/`versionCode` and creates a new tag; old assets are kept.
 
+## v1.44 (vc51) — 2026-12-16
+
+主题：发音"点了没声音"不再让用户瞎猜，并把繁中的背诵文案补上。
+
+### 新增
+- 发音自检：按下发音键后 1.2 秒检查一次播放进度，位置仍停在 0 就判定音频输出通道被占用，
+  弹提示「发音通道被占用，声音出不来。重启手机即可恢复。」，30 秒内只提示一次。
+  判据来自 `SoundTagPlayer`：故障时 `start()` 立刻返回、进度不动，而正常播放几十毫秒就开始走位。
+- 提示文案四语：简中（默认）、繁中、英文、日文。另新建 `values-zh-rTW/pod_strings.xml`。
+
+### 排查结论
+- 本轮故障不是播放逻辑问题：设备音频 HAL 卡在 `start_output_stream: pcm_prepare returned -1`，
+  从点击到真正 `NuPlayerDriver: start` 要 6~9 秒，而词条音频只有 1.2 秒，于是完全无声。
+  重启设备后复测：正面发音键连点 3 次均在 21~30 ms 内开始播放，背面自动播放正常。
+
+### 发布
+- 版本号 1.43 → **1.44**（vc50 → vc51），独立 tag `v2026.1216.04`。
+
 ## v1.43 (vc50) — 2026-12-16
 
 主题：卡片浏览器多选菜单瘦身，并修掉由此暴露的崩溃。
