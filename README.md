@@ -4,8 +4,12 @@
 
 A single-APK retrofit that turns a **Sony Xperia XZs (SO-03J, docomo)** into an iPod Classic-shaped device: local music, an e-book reader and a Japanese flashcard trainer in one package, one home screen, one click wheel.
 
-**对外发布版本 1.43 / versionCode 50 · 26.7 MiB** · 包名 `io.github.xejohv.libreraclassic`
+**对外发布版本 v2026.1216.03（原 1.43）/ versionCode 50 · 26.7 MiB** · 包名 `io.github.xejohv.libreraclassic`
 安装包：[dist/PodClassic-XZs-1.43.apk](./dist/PodClassic-XZs-1.43.apk) ｜ 逐版本变化：[docs/CHANGELOG.md](./docs/CHANGELOG.md) ｜ 完整重建与排障：[docs/DEPLOY.md](./docs/DEPLOY.md)
+
+> **版本编号规则（自 2026-12-16 起）**：`vYYYY.MMDD.NN` —— 构建日期 + 当天序号。按名称排序即为时间顺序，永不撞号。
+> 旧的 `1.x` 编号只保留在标题里作对照（例如 `v2026.1216.03 — PodClassic XZs 1.43`）。
+> 全部 174 个历史构建都已上传，见 [Releases](https://github.com/xejohv/LibreraClassic/releases) 里的 `archive` 归档页。
 
 ---
 
@@ -131,7 +135,7 @@ powershell -ExecutionPolicy Bypass -File deploy.ps1
 ```
 
 APK 直接从这里下（Release 附件，28 MB）：
-<https://github.com/xejohv/LibreraClassic/releases/download/v1.43/PodClassic-XZs-1.43.apk>
+<https://github.com/xejohv/LibreraClassic/releases/download/v2026.1216.03/PodClassic-XZs-1.43.apk>
 
 ```bash
 # macOS / Linux
@@ -169,7 +173,7 @@ adb install -r D:\pcbuild\app\outputs\apk\pod\app-pod.apk
 | 分辨率 | 1080×1920，density 480（densityDpi 540） |
 | minSdk / targetSdk | 26 / 34 |
 | applicationId | `io.github.xejohv.libreraclassic` |
-| 版本 | 1.43（versionCode 50） |
+| 版本 | v2026.1216.03（原 1.43，versionCode 50） |
 
 ## 已知限制
 
@@ -274,7 +278,7 @@ powershell -ExecutionPolicy Bypass -File deploy.ps1
 ```
 
 Grab the APK from the release asset:
-<https://github.com/xejohv/LibreraClassic/releases/download/v1.43/PodClassic-XZs-1.43.apk>
+<https://github.com/xejohv/LibreraClassic/releases/download/v2026.1216.03/PodClassic-XZs-1.43.apk>
 
 ```bash
 # macOS / Linux
@@ -300,7 +304,7 @@ Signing reads `local.properties` plus `podclassic.keystore`; neither is committe
 | Screen | 1080×1920, density 480 (densityDpi 540) |
 | minSdk / targetSdk | 26 / 34 |
 | applicationId | `io.github.xejohv.libreraclassic` |
-| Version | 1.43 (versionCode 50) |
+| Version | v2026.1216.03 (was 1.43, versionCode 50) |
 
 ## Known limits
 
@@ -321,7 +325,7 @@ Signing reads `local.properties` plus `podclassic.keystore`; neither is committe
 
 **Sony Xperia XZs（SO-03J、docomo 版、Android 8.0）** を iPod Classic の姿で使うための単一 APK です。音楽プレーヤー・電子書店リーダー・日本語単語帳が 1 つのパッケージ、1 つのホーム画面、1 つのクリックホイールにまとまっています。
 
-パッケージ名 `io.github.xejohv.libreraclassic`／バージョン **1.43（versionCode 50）**／APK は [dist/PodClassic-XZs-1.43.apk](./dist/PodClassic-XZs-1.43.apk)。
+パッケージ名 `io.github.xejohv.libreraclassic`／バージョン **v2026.1216.03（舊 1.43、versionCode 50）**／APK は [dist/PodClassic-XZs-1.43.apk](./dist/PodClassic-XZs-1.43.apk)。
 
 ## 主な機能
 
@@ -356,7 +360,7 @@ powershell -ExecutionPolicy Bypass -File deploy.ps1
 ```
 
 APK はリリースの添付ファイルから：
-<https://github.com/xejohv/LibreraClassic/releases/download/v1.43/PodClassic-XZs-1.43.apk>
+<https://github.com/xejohv/LibreraClassic/releases/download/v2026.1216.03/PodClassic-XZs-1.43.apk>
 
 ```bash
 # macOS / Linux
