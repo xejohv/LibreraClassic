@@ -3,6 +3,35 @@
 > 自 v1.42 起：每次发版递增 `versionName` 与 `versionCode`，并新建独立 tag，旧版本附件一律保留。
 > Since v1.42: every release bumps `versionName`/`versionCode` and creates a new tag; old assets are kept.
 
+## v1.45 (vc52) — 2026-12-16
+
+主题：补齐繁中，清掉清单里用不到的入口，并把"为什么这包不能再小了"量清楚。
+
+### 补齐
+- 繁中背诵模块 51 条文案全部翻译（1.44 只有 1 条提示，其余落到简体默认值）。
+  实测繁中下牌组页显示「背誦 / 22 張卡片待複習」，三点菜单为「檢查媒體 / 瀏覽卡牌 / 匯入 / 匯出」。
+
+### 清理
+- 删掉 `<queries>` 里对 http/https 的浏览器探测（本机不装浏览器）。
+- 删掉 `com.ichi2.anki.CardBrowserDeepLink`（`anki://x-callback-url/browser`，给第三方 App 调起用）。
+- `Reviewer` 改为 `exported=false` 并去掉裸 `VIEW` 匹配（原来任何 VIEW 请求都能拉起复习界面）。
+- `.apkg/.colpkg/.tsv/.csv/.txt` 的文件关联只保留 `content` / `file` 两种 scheme，删掉 http/https 的 10 条 data —— 从文件管理器打开牌组包照旧可用。
+
+### 构建配置纠错
+- `defaultConfig.resourceConfigurations` 在 AGP 9 已失效（写了不报错也不生效），改用 `androidResources.localeFilters`。
+  实测 APK 内只剩 en / en-rUS / ja / zh / zh-rCN / zh-rTW，string 条目 2857 条。
+
+### 体积账本（为什么只有 26.75 MB 且降不下去）
+| 部分 | 未压缩 | 说明 |
+| --- | --- | --- |
+| lib/arm64-v8a | 30.42 MB | librsdroid 22.5（Anki Rust 后端，已 strip）+ pdfium 4.5 + djvu 1.03 + tiff 0.91；只有 64 位 |
+| classes*.dex | 14.93 MB | R8 minify + full mode 已在跑 |
+| assets | 9.99 MB | reviewer.js / mathjax（含 7 份 sre mathmaps 2.24 MB）/ sveltekit 1.44 MB / 字体 2.65 MB |
+| res + arsc | 5.33 MB | arsc 里 2857 条字符串，已是单语言规模 |
+
+### 发布
+- 版本号 1.44 → **1.45**（vc51 → vc52），新 tag `v2026.1216.05`。
+
 ## v1.44 (vc51) — 2026-12-16
 
 主题：发音"点了没声音"不再让用户瞎猜，并把繁中的背诵文案补上。

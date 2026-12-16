@@ -4,11 +4,11 @@
 
 A single-APK retrofit that turns a **Sony Xperia XZs (SO-03J, docomo)** into an iPod Classic-shaped device: local music, an e-book reader and a Japanese flashcard trainer in one package, one home screen, one click wheel.
 
-**对外发布版本 v2026.1216.04（原 1.44）/ versionCode 51 · 26.7 MiB** · 包名 `io.github.xejohv.libreraclassic`
-安装包：[dist/PodClassic-XZs-1.44.apk](./dist/PodClassic-XZs-1.44.apk) ｜ 逐版本变化：[docs/CHANGELOG.md](./docs/CHANGELOG.md) ｜ 完整重建与排障：[docs/DEPLOY.md](./docs/DEPLOY.md)
+**对外发布版本 v2026.1216.05（原 1.45）/ versionCode 52 · 26.7 MiB** · 包名 `io.github.xejohv.libreraclassic`
+安装包：[dist/PodClassic-XZs-1.45.apk](./dist/PodClassic-XZs-1.45.apk) ｜ 逐版本变化：[docs/CHANGELOG.md](./docs/CHANGELOG.md) ｜ 完整重建与排障：[docs/DEPLOY.md](./docs/DEPLOY.md)
 
 > **版本编号规则（自 2026-12-16 起）**：`vYYYY.MMDD.NN` —— 构建日期 + 当天序号。按名称排序即为时间顺序，永不撞号。
-> 旧的 `1.x` 编号只保留在标题里作对照（例如 `v2026.1216.04 — PodClassic XZs 1.44`）。
+> 旧的 `1.x` 编号只保留在标题里作对照（例如 `v2026.1216.05 — PodClassic XZs 1.45`）。
 > 全部 174 个历史构建都已上传，见 [Releases](https://github.com/xejohv/LibreraClassic/releases) 里的 `archive` 归档页。
 
 ---
@@ -135,7 +135,7 @@ powershell -ExecutionPolicy Bypass -File deploy.ps1
 ```
 
 APK 直接从这里下（Release 附件，28 MB）：
-<https://github.com/xejohv/LibreraClassic/releases/download/v2026.1216.04/PodClassic-XZs-1.44.apk>
+<https://github.com/xejohv/LibreraClassic/releases/download/v2026.1216.05/PodClassic-XZs-1.45.apk>
 
 ```bash
 # macOS / Linux
@@ -147,7 +147,7 @@ APK 直接从这里下（Release 附件，28 MB）：
 不想用脚本，就一行命令（Windows PowerShell，整段复制）：
 
 ```powershell
-adb install -r dist\PodClassic-XZs-1.44.apk; adb shell pm grant io.github.xejohv.libreraclassic android.permission.WRITE_SECURE_SETTINGS; adb shell settings put secure enabled_accessibility_services io.github.xejohv.libreraclassic/io.github.xejohv.podclassicxzs.gestures.GestureService; adb shell settings put secure accessibility_enabled 1; adb shell ime set com.sonyericsson.textinput.chinese/.glue.InputMethodServiceGlue
+adb install -r dist\PodClassic-XZs-1.45.apk; adb shell pm grant io.github.xejohv.libreraclassic android.permission.WRITE_SECURE_SETTINGS; adb shell settings put secure enabled_accessibility_services io.github.xejohv.libreraclassic/io.github.xejohv.podclassicxzs.gestures.GestureService; adb shell settings put secure accessibility_enabled 1; adb shell ime set com.sonyericsson.textinput.chinese/.glue.InputMethodServiceGlue
 ```
 
 从源码构建：
@@ -173,7 +173,7 @@ adb install -r D:\pcbuild\app\outputs\apk\pod\app-pod.apk
 | 分辨率 | 1080×1920，density 480（densityDpi 540） |
 | minSdk / targetSdk | 26 / 34 |
 | applicationId | `io.github.xejohv.libreraclassic` |
-| 版本 | v2026.1216.04（原 1.44，versionCode 51） |
+| 版本 | v2026.1216.05（原 1.45，versionCode 52） |
 
 ## 已知限制
 
@@ -278,7 +278,7 @@ powershell -ExecutionPolicy Bypass -File deploy.ps1
 ```
 
 Grab the APK from the release asset:
-<https://github.com/xejohv/LibreraClassic/releases/download/v2026.1216.04/PodClassic-XZs-1.44.apk>
+<https://github.com/xejohv/LibreraClassic/releases/download/v2026.1216.05/PodClassic-XZs-1.45.apk>
 
 ```bash
 # macOS / Linux
@@ -290,7 +290,7 @@ It installs over the existing app, grants `WRITE_SECURE_SETTINGS` (needed for th
 Or a single line (Windows PowerShell):
 
 ```powershell
-adb install -r dist\PodClassic-XZs-1.44.apk; adb shell pm grant io.github.xejohv.libreraclassic android.permission.WRITE_SECURE_SETTINGS; adb shell settings put secure enabled_accessibility_services io.github.xejohv.libreraclassic/io.github.xejohv.podclassicxzs.gestures.GestureService; adb shell settings put secure accessibility_enabled 1; adb shell ime set com.sonyericsson.textinput.chinese/.glue.InputMethodServiceGlue
+adb install -r dist\PodClassic-XZs-1.45.apk; adb shell pm grant io.github.xejohv.libreraclassic android.permission.WRITE_SECURE_SETTINGS; adb shell settings put secure enabled_accessibility_services io.github.xejohv.libreraclassic/io.github.xejohv.podclassicxzs.gestures.GestureService; adb shell settings put secure accessibility_enabled 1; adb shell ime set com.sonyericsson.textinput.chinese/.glue.InputMethodServiceGlue
 ```
 
 Signing reads `local.properties` plus `podclassic.keystore`; neither is committed. Without them the build falls back to a debug key, incompatible with older releases (uninstall wipes data).
@@ -304,7 +304,7 @@ Signing reads `local.properties` plus `podclassic.keystore`; neither is committe
 | Screen | 1080×1920, density 480 (densityDpi 540) |
 | minSdk / targetSdk | 26 / 34 |
 | applicationId | `io.github.xejohv.libreraclassic` |
-| Version | v2026.1216.04 (was 1.44, versionCode 51) |
+| Version | v2026.1216.05 (was 1.45, versionCode 52) |
 
 ## Known limits
 
@@ -325,7 +325,7 @@ Signing reads `local.properties` plus `podclassic.keystore`; neither is committe
 
 **Sony Xperia XZs（SO-03J、docomo 版、Android 8.0）** を iPod Classic の姿で使うための単一 APK です。音楽プレーヤー・電子書店リーダー・日本語単語帳が 1 つのパッケージ、1 つのホーム画面、1 つのクリックホイールにまとまっています。
 
-パッケージ名 `io.github.xejohv.libreraclassic`／バージョン **v2026.1216.04（舊 1.44、versionCode 51）**／APK は [dist/PodClassic-XZs-1.44.apk](./dist/PodClassic-XZs-1.44.apk)。
+パッケージ名 `io.github.xejohv.libreraclassic`／バージョン **v2026.1216.05（舊 1.45、versionCode 52）**／APK は [dist/PodClassic-XZs-1.45.apk](./dist/PodClassic-XZs-1.45.apk)。
 
 ## 主な機能
 
@@ -360,7 +360,7 @@ powershell -ExecutionPolicy Bypass -File deploy.ps1
 ```
 
 APK はリリースの添付ファイルから：
-<https://github.com/xejohv/LibreraClassic/releases/download/v2026.1216.04/PodClassic-XZs-1.44.apk>
+<https://github.com/xejohv/LibreraClassic/releases/download/v2026.1216.05/PodClassic-XZs-1.45.apk>
 
 ```bash
 # macOS / Linux
@@ -372,7 +372,7 @@ APK はリリースの添付ファイルから：
 スクリプトを使わない場合は 1 行で（Windows PowerShell）：
 
 ```powershell
-adb install -r dist\PodClassic-XZs-1.44.apk; adb shell pm grant io.github.xejohv.libreraclassic android.permission.WRITE_SECURE_SETTINGS; adb shell settings put secure enabled_accessibility_services io.github.xejohv.libreraclassic/io.github.xejohv.podclassicxzs.gestures.GestureService; adb shell settings put secure accessibility_enabled 1; adb shell ime set com.sonyericsson.textinput.chinese/.glue.InputMethodServiceGlue
+adb install -r dist\PodClassic-XZs-1.45.apk; adb shell pm grant io.github.xejohv.libreraclassic android.permission.WRITE_SECURE_SETTINGS; adb shell settings put secure enabled_accessibility_services io.github.xejohv.libreraclassic/io.github.xejohv.podclassicxzs.gestures.GestureService; adb shell settings put secure accessibility_enabled 1; adb shell ime set com.sonyericsson.textinput.chinese/.glue.InputMethodServiceGlue
 ```
 
 ## 既知の制限
