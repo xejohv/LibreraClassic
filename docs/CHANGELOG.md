@@ -1,7 +1,25 @@
 # Changelog
 
-> 对外版本号统一为 **1.41**，内部构建迭代不再单独发版；下面用 `vc` 区分构建序号。
-> The public version string is **1.41**; internal builds are distinguished by `vc`.
+> 自 v1.42 起：每次发版递增 `versionName` 与 `versionCode`，并新建独立 tag，旧版本附件一律保留。
+> Since v1.42: every release bumps `versionName`/`versionCode` and creates a new tag; old assets are kept.
+
+## v1.42 (vc49) — 2026-12-16
+
+主题：导入 / 导出 / 检查媒体三个入口实际跑一遍，把暴露的问题修完；顺手统一主题配色并精简卡片浏览器菜单。
+
+### 修复
+- 检查媒体页顶栏渲染崩坏（原实现用 WebView 装报告，本机 WebView 布局错乱）：改为原生滚动文本页。
+- 非法 apkg 让导入页永久卡住：导入前先校验包结构，不合法直接提示。
+- 导出完成弹框只有「分享」，没有关闭方式；且取消后缓存里永久留一份几百 MB 的导出副本。改为「取消 / 保存至」，取消即删缓存。
+- 导出进度弹窗白底 + Material 蓝进度圈：它用的是系统 `android.app.ProgressDialog`，样式里 `colorAccent` 取的是 `material_light_blue_500`。改为橄榄主色 + 米白圆角底。
+
+### 打磨
+- 导出格式下拉从 4 项压到 2 项（集合文件 .colpkg / 牌组包 .apkg），短文案不再被截断；两个 legacy 勾选项隐藏。
+- 设置页顶栏改为橄榄底 + 白色大标题。
+- 卡片浏览器三点菜单 11 项 → 6 项：删掉按旗标筛选、预览、选项、创建筛选牌组、查找并替换，对应点击分支与旗标筛选逻辑从代码移除。
+
+### 发布
+- 版本号 1.41 → **1.42**（vc48 → vc49），独立 tag `v1.42`。
 
 ## v1.41 (vc48) — 2026-12-15
 
