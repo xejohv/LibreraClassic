@@ -5,6 +5,7 @@
     <string name="video">视频</string>
     <string name="books">阅读</string>
     <string name="file">文件</string>
+    <string name="story">故事</string>
     <string name="extra_application">附加程序</string>
     <string name="settings">设置</string>
     <string name="shuffle_play">随机播放</string>
@@ -48,6 +49,7 @@
     <string name="language_en">英语</string>
     <string name="language_cn">简体中文</string>
     <string name="language_tw">繁体中文</string>
+    <string name="language_ja">日本語</string>
     <string name="equalizer">均衡器</string>
     <string name="play_mode">播放顺序</string>
     <string name="play_mode_order">顺序播放</string>
@@ -137,10 +139,11 @@
     <string name="group_system">系统</string>
     <string name="sound_help">音效说明</string>
     <string name="sound_help_text">系统 AGC（自动增益）：声音小的时候自动抬上来，环境吵的时候压下去，小声的录音听着更清楚。\n\nTomSteady（音量稳态）：把整首歌的音量锁在同一水平，忽大忽小的录音也会听着平稳，不会一会儿响一会儿轻。\n\n胆机音效：模拟电子管功放，给声音加一点温暖的中频和轻微失真，人声更厚。\n\nDC 相位线性器：按低、中、高分频点给各路声音加不同延迟，让低频与中高频重新对齐，鼓点和人声不会各走各的。\n\n均衡器：预先调好的音色（摇滚、流行、古典等），整体改变声音风格。\n\n这些都会实时处理音频，开着会多耗一点电；听不出差别就保持关闭。</string>
-        <string name="end_reader">End Reader Process</string>
+        <string name="end_reader">End Add-on Processes</string>
     <string name="running">Running</string>
     <string name="not_running">Not Running</string>
     <string name="resource_monitor">Resource Monitor</string>
+        <string name="lock_auto_sleep">Auto Sleep on Lock Screen</string>
     <string name="mem_available">Available Memory</string>
     <string name="mem_total">Total Memory</string>
     <string name="mem_usage">Memory Used</string>
@@ -151,4 +154,6 @@
     <string name="storage">Storage</string>
     <string name="battery_temp">Battery Temp</string>
     <string name="refresh">Refresh</string>
+    <string name="anki_entry">背诵</string>
+    <string name="anki_entry_failed">背诵启动失败</string>
 </resources>

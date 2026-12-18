@@ -95,11 +95,36 @@ object MediaPresenter {
     }
 
     fun next() {
+        switchHaptic()
         sendMessage(MediaService.ACTION_NEXT)
     }
 
     fun prev() {
+        switchHaptic()
         sendMessage(MediaService.ACTION_PREV)
+    }
+
+    /**
+     * 手动切歌的轻震动。
+     * 只挂在 next()/prev() 上，而自动续播由 MediaService 内部直接切歌、不经过这里，
+     * 所以「自动播完换歌不震、手动切歌才震」在结构上就是分开的。
+     */
+    private fun switchHaptic() {
+        try {
+            val v = BaseApplication.context
+                .getSystemService(android.content.Context.VIBRATOR_SERVICE) as? android.os.Vibrator
+                ?: return
+            if (!v.hasVibrator()) return
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                v.vibrate(android.os.VibrationEffect.createOneShot(15, android.os.VibrationEffect.DEFAULT_AMPLITUDE))
+            } else {
+                @Suppress("DEPRECATION")
+                v.vibrate(15)
+            }
+            android.util.Log.d("PodBuzz", "switch haptic 15ms")
+        } catch (t: Throwable) {
+            android.util.Log.d("PodBuzz", "switch haptic failed: ${t.message}")
+        }
     }
 
     fun playPause() {
@@ -176,6 +201,11 @@ object MediaPresenter {
 
     fun setPlaylist(list: ArrayList<Music>, index: Int) {
         sendMessage(MediaService.ACTION_SET_PLAY_LIST, list, index)
+    }
+
+    /** 故事队列：整系列播完停住，不绕回第一集 */
+    fun setStopAtEnd(stop: Boolean) {
+        sendMessage(MediaService.ACTION_SET_STOP_AT_END, stop)
     }
 
     fun setStopTime(time: Int) {

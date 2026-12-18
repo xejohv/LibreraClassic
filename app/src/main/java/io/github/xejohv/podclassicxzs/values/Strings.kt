@@ -12,6 +12,7 @@ object Strings {
     var VIDEO: String = ""
     var BOOKS: String = ""
     var EXTRA_APPLICATION: String = ""
+    var STORY: String = ""
     var FILE: String = ""
     var INTERNAL_STORAGE: String = ""
     var SDCARD: String = ""
@@ -79,6 +80,7 @@ object Strings {
     var LANGUAGE_EN: String = ""
     var LANGUAGE_CN: String = ""
     var LANGUAGE_TW: String = ""
+    var LANGUAGE_JA: String = ""
     var EQUALIZER: String = ""
     var PLAY_MODE: String = ""
     var PLAY_MODE_SINGLE: String = ""
@@ -105,6 +107,7 @@ object Strings {
     var RESET_ALL_SETTINGS: String = ""
     var END_READER: String = ""
     var RESOURCE_MONITOR: String = ""
+    var LOCK_AUTO_SLEEP: String = ""
     var MEM_AVAILABLE: String = ""
     var MEM_TOTAL: String = ""
     var MEM_USAGE: String = ""
@@ -143,6 +146,7 @@ object Strings {
             SHUFFLE_PLAY = getString(R.string.shuffle_play)
             NOW_PLAYING = getString(R.string.now_playing)
             FILE = getString(R.string.file)
+            STORY = getString(R.string.story)
             INTERNAL_STORAGE = getString(R.string.internal_storage)
             SDCARD = getString(R.string.sdcard)
             CURRENT_PLAYLIST = getString(R.string.current_playlist)
@@ -188,6 +192,7 @@ object Strings {
             LANGUAGE_EN = getString(R.string.language_en)
             LANGUAGE_CN = getString(R.string.language_cn)
             LANGUAGE_TW = getString(R.string.language_tw)
+            LANGUAGE_JA = getString(R.string.language_ja)
             ACCESSIBILITY = getString(R.string.accessibility)
             RECORD = getString(R.string.record)
             START_RECORD = getString(R.string.start_record)
@@ -235,6 +240,7 @@ object Strings {
             RESET_ALL_SETTINGS = getString(R.string.reset_all_settings)
             END_READER = getString(R.string.end_reader)
             RESOURCE_MONITOR = getString(R.string.resource_monitor)
+        LOCK_AUTO_SLEEP = getString(R.string.lock_auto_sleep)
             MEM_AVAILABLE = getString(R.string.mem_available)
             MEM_TOTAL = getString(R.string.mem_total)
             MEM_USAGE = getString(R.string.mem_usage)

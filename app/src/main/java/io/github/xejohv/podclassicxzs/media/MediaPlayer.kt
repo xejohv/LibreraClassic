@@ -620,14 +620,21 @@ class MediaPlayer<E>(context: Context, private val mediaAdapter: MediaAdapter<E>
 
     fun setPlaylist(list: ArrayList<E>) {
         playlist.setPlaylist(list)
+        playlist.stopAtEnd = false
         startMediaPlayer()
         onDataChangeListener?.onPlaylistChange()
     }
 
     fun setPlaylist(list: ArrayList<E>, index: Int) {
         playlist.setPlaylist(list, index)
+        playlist.stopAtEnd = false
         startMediaPlayer()
         onDataChangeListener?.onPlaylistChange()
+    }
+
+    /** 故事队列：播到最后一集就停，不绕回第一集 */
+    fun setStopAtEnd(stop: Boolean) {
+        playlist.stopAtEnd = stop
     }
 
     fun shufflePlay(list: ArrayList<E>?) {
@@ -651,7 +658,12 @@ class MediaPlayer<E>(context: Context, private val mediaAdapter: MediaAdapter<E>
     }
 
     override fun onCompletion(p0: MediaPlayer?) {
-        playlist.onCompletion()
+        // 队列到头：停下来但保留队列，不把播放列表清空
+        if (playlist.onCompletion() == null) {
+            playState = PlayState.STATE_STOP
+            onPlayStateChange()
+            return
+        }
         startMediaPlayer()
     }
 

@@ -21,6 +21,9 @@ open class Playlist<E>(private val mediaAdapter: MediaPlayer.MediaAdapter<E>) {
 
     var repeatMode: RepeatMode = RepeatMode.ALL
 
+    /** 队列播到最后一个就停（故事整系列连播用），不影响音乐的循环设置 */
+    var stopAtEnd = false
+
     protected var currentPlaylist: ArrayList<E> = ArrayList()
     protected var orderedPlaylist: ArrayList<E> = ArrayList()
     var index = -1
@@ -161,7 +164,9 @@ open class Playlist<E>(private val mediaAdapter: MediaPlayer.MediaAdapter<E>) {
         if (playMode == PlayMode.SINGLE) {
             return currentPlaylist[index]
         }
-        if (repeatMode == RepeatMode.NONE && index == currentPlaylist.size) {
+        // 队列到头：故事连播与「顺序播放不循环」都在这里收住
+        // （原来的 index == size 永远不成立，取模之后 index 不会再等于 size）
+        if ((stopAtEnd || repeatMode == RepeatMode.NONE) && index + 1 >= currentPlaylist.size) {
             return null
         }
         index = (index + 1) % currentPlaylist.size

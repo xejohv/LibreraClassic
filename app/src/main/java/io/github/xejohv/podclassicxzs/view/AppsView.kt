@@ -1,6 +1,7 @@
 package io.github.xejohv.podclassicxzs.view
 
 import android.content.Context
+import io.github.xejohv.podclassicxzs.R
 import io.github.xejohv.podclassicxzs.base.Core
 import io.github.xejohv.podclassicxzs.bean.App
 import io.github.xejohv.podclassicxzs.gestures.GestureService
@@ -111,6 +112,16 @@ class AppsView(context: Context) : ItemListView(
         }
     }, true)
 
+    // 背诵：拉起独立进程的 AnkiDroid，和阅读一样只发 Intent，桌面不加载题库代码
+    private val ankiItem = Item(context.getString(R.string.anki_entry), object : OnItemClickListener {
+        override fun onItemClick(index: Int, listView: RecyclerListView): Boolean {
+            if (!io.github.xejohv.podclassicxzs.util.AnkiBridge.open(context)) {
+                android.widget.Toast.makeText(context, context.getString(R.string.anki_entry_failed), android.widget.Toast.LENGTH_SHORT).show()
+            }
+            return true
+        }
+    }, true)
+
     // 机身配色入口：四色严格按官方发布颜色命名
     private val themeItem = Item(Strings.THEME, object : OnItemClickListener {
         override fun onItemClick(index: Int, listView: RecyclerListView): Boolean {
@@ -138,6 +149,14 @@ class AppsView(context: Context) : ItemListView(
         }
     }, true)
 
+    // 文件浏览器：侧栏腾给「故事」以后收在这里，临时看 txt、视频、图片还能用
+    private val fileItem = Item(Strings.FILE, object : OnItemClickListener {
+        override fun onItemClick(index: Int, listView: RecyclerListView): Boolean {
+            Core.addView(FileView(context, mediaRoots(), Strings.FILE))
+            return true
+        }
+    }, true)
+
     // 蓝牙设置入口（单实例，重复进页也不会重复添加）
     private val btItem = Item(Strings.BLUETOOTH, object : OnItemClickListener {
         override fun onItemClick(index: Int, listView: RecyclerListView): Boolean {
@@ -160,7 +179,14 @@ class AppsView(context: Context) : ItemListView(
         val rows = arrayListOf<Item>()
         rows.add(gameItem)
         rows.add(recordItem)
-        rows.add(readerItem)
+        // 按规格装入口：纯音乐版没有阅读器，音乐+背诵版没有阅读器，其余同理，
+        // 缺哪个模块就不摆哪一行，点了也不会出现"启动失败"
+        if (io.github.xejohv.podclassicxzs.BuildConfig.HAS_READER) {
+            rows.add(readerItem)
+        }
+        if (io.github.xejohv.podclassicxzs.BuildConfig.HAS_ANKI) {
+            rows.add(ankiItem)
+        }
         rows.add(cameraItem)
 
         // 「所有程序」这一级去掉，程序直接摆在二级菜单里
@@ -178,7 +204,30 @@ class AppsView(context: Context) : ItemListView(
 
         rows.add(btItem)
         rows.add(themeItem)
+        rows.add(fileItem)
         itemList = rows
+    }
+
+    /** 文件浏览器要看的两个地方：内置 Music 与 SD 卡根，合并成一张列表 */
+    private fun mediaRoots(): List<java.io.File> {
+        val out = ArrayList<java.io.File>(2)
+        val internalMusic = java.io.File(android.os.Environment.getExternalStorageDirectory(), "Music")
+        if (!internalMusic.exists()) {
+            internalMusic.mkdirs()
+        }
+        out.add(internalMusic)
+        try {
+            io.github.xejohv.podclassicxzs.util.FileUtil.getSDCardPath()?.let { path ->
+                val sd = java.io.File(path)
+                if (sd.isDirectory) {
+                    val sdMusic = java.io.File(sd, "Music")
+                    out.add(if (sdMusic.isDirectory) sdMusic else sd)
+                }
+            }
+        } catch (e: Exception) {
+            android.util.Log.e("AppsView", "sd card path failed", e)
+        }
+        return out
     }
 
     // 收藏里挑出来的常用程序（相机已改为内嵌页面，不再列系统相机）

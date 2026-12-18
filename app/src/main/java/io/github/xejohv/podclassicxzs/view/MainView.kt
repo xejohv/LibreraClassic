@@ -345,6 +345,17 @@ class MainView(context: Context) : RelativeLayout(context), ScreenView {
                     return false
                 }
             }, true),
+            RecyclerListView.Item(Strings.STORY, object : RecyclerListView.OnItemClickListener {
+                override fun onItemClick(index: Int, listView: RecyclerListView): Boolean {
+                    // 故事页直接落在 TF 卡上的故事库，不再从文件系统根往下点
+                    StoryView.open(context)
+                    return true
+                }
+
+                override fun onItemLongClick(index: Int, listView: RecyclerListView): Boolean {
+                    return false
+                }
+            }, true),
             RecyclerListView.Item(Strings.PHOTO, object : RecyclerListView.OnItemClickListener {
                 override fun onItemClick(index: Int, listView: RecyclerListView): Boolean {
                     // 照片页改成缩略图墙：3×2 格子、每格一张图，比纯文件名列表直观
@@ -389,18 +400,6 @@ class MainView(context: Context) : RelativeLayout(context), ScreenView {
                                 }
                             })
                     )
-                    return true
-                }
-
-                override fun onItemLongClick(index: Int, listView: RecyclerListView): Boolean {
-                    return false
-                }
-            }, true),
-
-            RecyclerListView.Item(Strings.FILE, object : RecyclerListView.OnItemClickListener {
-                override fun onItemClick(index: Int, listView: RecyclerListView): Boolean {
-                    // 文件页是一张合并列表：手机存储/Music 与 SD 卡的内容平铺在一起，不再分两级
-                    Core.addView(FileView(context, musicRoots(), Strings.FILE))
                     return true
                 }
 

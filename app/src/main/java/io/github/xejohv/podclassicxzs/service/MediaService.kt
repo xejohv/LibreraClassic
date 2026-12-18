@@ -63,6 +63,8 @@ class MediaService : Service() {
 
         const val ACTION_SET_PLAY_LIST = "action_set_playlist"
 
+        const val ACTION_SET_STOP_AT_END = "action_set_stop_at_end"
+
         const val ACTION_SHUFFLE = "action_shuffle"
 
         const val ACTION_SET_STOP_TIME = "action_set_stop_time"
@@ -539,14 +541,28 @@ class MediaService : Service() {
 
         val action = intent?.action
         if (action != null) {
-            android.util.Log.d("MediaService", "Handling action: $action")
-            handleAction(action, null, null)
+            // 关键：这批动作里有"打开媒体文件读标签/封面"的重 IO（mediaPlayer.set / shufflePlay 扫库），
+            // 一旦在主线程跑，MediaStore 或 FUSE 慢上十几秒就会触发
+            // "executing service MediaService" 的 ANR（实测抓到过 openInputStream 卡在 binder 上）。
+            // onStartCommand 必须在 20 秒内返回，所以这里只入队，真正执行交给 MediaActionMQ 线程。
+            android.util.Log.d("MediaService", "Queue action: $action")
+            try {
+                handler.post { handleAction(action, null, null) }
+            } catch (t: Throwable) {
+                android.util.Log.e("MediaService", "post handleAction failed", t)
+            }
         } else {
             android.util.Log.d("MediaService", "No action, just updating notification")
         }
 
-        // 更新通知
-        updateNotification()
+        // 更新通知：丢到 MediaActionMQ 线程做。
+        // onStartCommand 跑在主线程，之前在这里直接重建通知，
+        // 一旦通知链路里有 IO（封面/元数据）就会卡住整套 UI 十几秒。
+        try {
+            handler.post { updateNotification() }
+        } catch (t: Throwable) {
+            android.util.Log.e("MediaService", "post updateNotification failed", t)
+        }
 
         // 返回 START_STICKY 确保服务被杀死后能自动重启
         return START_STICKY
@@ -737,6 +753,9 @@ class MediaService : Service() {
                     } else {
                         mediaPlayer.setPlaylist(arg1 as ArrayList<Music>, arg2 as Int)
                     }
+                }
+                ACTION_SET_STOP_AT_END -> {
+                    mediaPlayer.setStopAtEnd(arg1 as Boolean)
                 }
                 ACTION_SET_FAVORITE -> {
                     MusicTable.favourite.add(arg1 as Music)

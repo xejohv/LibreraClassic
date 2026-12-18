@@ -1,6 +1,7 @@
 plugins {
-    id 'com.android.application'
-    id 'org.jetbrains.kotlin.plugin.compose' version '2.0.0'
+    id 'com.android.application' version '9.0.0'
+    id 'org.jetbrains.kotlin.android' version '2.4.21'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.4.21'
 }
 
 android {
@@ -10,15 +11,15 @@ android {
         applicationId "io.github.xejohv.libreraclassic"
         minSdk 26
         targetSdk 34
-        versionCode 38
-        versionName "1.34"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         // 只用这两种语言：资源表里其余 80 多种翻译全部丢弃
         // 语言要在设置里真能切换，这几个 qualifier 就必须原样留下：
         // 'en' 只匹配 values-en，values-en-rUS 会被当成另一种语言筛掉（之前切英语无效就是这个）
-        resourceConfigurations += ['zh-rCN', 'zh-rTW', 'en-rUS', 'en']
+        //
+        // 注意：AGP 9 已删除 defaultConfig.resourceConfigurations（写了也不报错，但完全不生效，
+        // 上一版 1.44 的 APK 里 78 种语言全都还在）。AGP 8.1+ 起改用 androidResources.localeFilters。
         ndk { abiFilters 'arm64-v8a' }
     }
 
@@ -54,14 +55,19 @@ android {
         pod {
             initWith release          // 先继承，再覆盖，顺序反了就不生效
             minifyEnabled true
-            shrinkResources true
+            // 资源压缩会顺手把 R 类里"看起来没人用"的 id 字段删掉，但阅读器有大量
+            // 静态初始化块直接按字段名读 R.id，dex 里字段没了就 NoSuchFieldError。
+            // 关掉资源压缩，换来这些引用稳定。
+            shrinkResources false
             signingConfig podReady ? signingConfigs.pod : signingConfigs.debug
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_11
-        targetCompatibility JavaVersion.VERSION_11
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
         encoding = 'UTF-8'
+        // Anki 的题库后端与部分依赖用了 java.time / nio，需要脱糖
+        coreLibraryDesugaringEnabled true
     }
 
     tasks.withType(JavaCompile) {
@@ -71,11 +77,79 @@ android {
 
     buildFeatures {
         compose true
+        buildConfig true
     }
 
-    composeOptions {
-        kotlinCompilerExtensionVersion = '1.5.8'
+    // ── 五规格 ────────────────────────────────────────────────────────────────
+    // 一个包里放三块东西：音乐（app 自身）、阅读（:reader）、背诵（:anki）。
+    // 按用户要求拆成五种装法，同一个包名、同一套签名，装哪个用哪个（覆盖安装即切换）。
+    // versionCode 依次递增，保证任意两种之间来回覆盖都不会被判成"降级"。
+    flavorDimensions += "edition"
+    productFlavors {
+        // 音乐 + 阅读 + 背诵，PDF 保留（只砍 DJVU）
+        full {
+            dimension "edition"
+            versionCode 82
+            versionName "1.50"
+            buildConfigField "boolean", "HAS_READER", "true"
+            buildConfigField "boolean", "HAS_ANKI", "true"
+            buildConfigField "boolean", "HAS_PDF", "true"
+        }
+        // 音乐 + 阅读 + 背诵，PDF/DJVU/MOBI 全砍
+        mini {
+            dimension "edition"
+            versionCode 82
+            versionName "1.50-mini"
+            buildConfigField "boolean", "HAS_READER", "true"
+            buildConfigField "boolean", "HAS_ANKI", "true"
+            buildConfigField "boolean", "HAS_PDF", "false"
+        }
+        // 只要音乐：不引入 reader / anki 两个模块
+        music {
+            dimension "edition"
+            versionCode 82
+            versionName "1.50-music"
+            buildConfigField "boolean", "HAS_READER", "false"
+            buildConfigField "boolean", "HAS_ANKI", "false"
+            buildConfigField "boolean", "HAS_PDF", "false"
+        }
+        // 音乐 + 阅读，PDF 保留，无背诵
+        musicreader {
+            dimension "edition"
+            versionCode 82
+            versionName "1.50-reader"
+            buildConfigField "boolean", "HAS_READER", "true"
+            buildConfigField "boolean", "HAS_ANKI", "false"
+            buildConfigField "boolean", "HAS_PDF", "true"
+        }
+        // 音乐 + 背诵，无阅读
+        musicanki {
+            dimension "edition"
+            versionCode 82
+            versionName "1.50-anki"
+            buildConfigField "boolean", "HAS_READER", "false"
+            buildConfigField "boolean", "HAS_ANKI", "true"
+            buildConfigField "boolean", "HAS_PDF", "false"
+        }
     }
+
+    // BaseApplication 有两份实现（继承 / 不继承 AnkiDroidApp），main 里那份已清空成占位文件，
+    // 由下面的 sourceSets 按规格挂上真正的实现。
+    sourceSets {
+        full { java.srcDirs += 'src/ankiHost/java' }
+        mini { java.srcDirs += 'src/ankiHost/java' }
+        musicanki { java.srcDirs += 'src/ankiHost/java' }
+        music { java.srcDirs += 'src/noAnki/java' }
+        musicreader { java.srcDirs += 'src/noAnki/java' }
+    }
+
+    // 资源裁剪：只保留简中 / 繁中 / 英 / 日四种语言的翻译。
+    // AGP 9 用 localeFilters（旧的 defaultConfig.resourceConfigurations 已失效，写了也不生效）。
+    // 实测：装上后 APK 里 string 条目只有 2857 条（单语言规模），配置表只剩 en / en-rUS / ja / zh / zh-rCN / zh-rTW。
+    androidResources {
+        localeFilters.addAll(['zh-rCN', 'zh-rTW', 'zh', 'en-rUS', 'en', 'ja'])
+    }
+
     // .so 压缩存放：整包小约 12 MB，安装时解压到 /data/app（这台机器只装一次）
     packagingOptions {
         jniLibs {
@@ -86,18 +160,20 @@ android {
 }
 
 // 鍚敤 Compose Source Information
-tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-    kotlinOptions {
-        freeCompilerArgs += [
-            "-P",
-            "plugin:androidx.compose.compiler.plugins.kotlin:sourceInformation=true"
-        ]
-    }
-}
 
 dependencies {
-    // the reader is folded in: shelf, page shell, document activities, all in :reader
-    implementation project(':reader')
+    // 阅读与背诵只进需要的规格：纯音乐版一个都不带，dex 和 so 都不会出现它们的代码
+    fullImplementation project(':reader')
+    fullImplementation project(':anki')
+    miniImplementation project(':reader')
+    miniImplementation project(':anki')
+    musicreaderImplementation project(':reader')
+    musicankiImplementation project(':anki')
+    // :anki 是独立进程，androidx.startup 只在默认进程里初始化过 WorkManager，
+    // BaseApplication 需要自己补一次，所以这里显式带上（版本与 anki 模块一致）
+    implementation 'androidx.work:work-runtime:2.11.2'
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs_nio:2.1.5'
 
     implementation 'androidx.core:core-ktx:1.12.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
@@ -124,7 +200,40 @@ dependencies {
 // pdfiumandroid ships Kotlin 2.4 metadata, but this project compiles Kotlin with 2.2.
 // Pin the stdlib to the same line or every Kotlin source in :app fails to resolve.
 configurations.all {
+    // kotlinx-coroutines-swing 是 JVM 桌面（Swing 调度器）才用的，Android 端一行都用不到；
+    // 它是某条依赖元数据捎带进来的，本机缓存里只有 1.7.1、拿不到 1.9.0，直接摘掉最省事。
+    exclude group: 'org.jetbrains.kotlinx', module: 'kotlinx-coroutines-swing'
     resolutionStrategy {
-        force 'org.jetbrains.kotlin:kotlin-stdlib:2.2.10'
+        force 'org.jetbrains.kotlin:kotlin-stdlib:2.4.21'
+        // 不带 reader/anki 的规格（纯音乐 / 音乐+阅读）会解析到 collection-ktx 1.4.2，
+        // 而本机缓存里 1.4.2 只有 pom、没有 jar（离线构建拿不到），
+        // 1.4.x 起这个 ktx 已是空壳（真正的类都在 androidx.collection），钉到有 jar 的 1.4.0 即可。
+        force 'androidx.collection:collection-ktx:1.4.0'
     }
 }
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+// 按规格裁剪 native 引擎：
+// - full / musicreader：只砍 DJVU（libdjvu + 它依赖的 libtiff）
+// - mini：PDF + DJVU + MOBI 全砍（这台机器上 PDF 有 10 本，砍了就打不开，故只在 mini 里做）
+// Java 侧代码保持完整，运行期靠 BuildConfig.HAS_PDF 拦住入口，不会走到 UnsatisfiedLinkError。
+def DJVU_SO = ['**/libdjvu.so', '**/libtiff.so']
+def PDF_SO = ['**/libpdfium.so', '**/libpdfiumandroid.so', '**/libpdfannot.so',
+              '**/libdjvu.so', '**/libtiff.so', '**/libmobi.so']
+androidComponents {
+    onVariants(selector().withFlavor("edition", "full")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll(DJVU_SO)
+    }
+    onVariants(selector().withFlavor("edition", "musicreader")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll(DJVU_SO)
+    }
+    onVariants(selector().withFlavor("edition", "mini")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll(PDF_SO)
+    }
+}
+
