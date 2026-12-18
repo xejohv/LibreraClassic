@@ -2,7 +2,7 @@
 
 把一台 **Sony Xperia XZs（SO-03J，Android 8.0）** 改成 iPod Classic 的样子：本地音乐、电子书、日语背诵，住在同一个 APK、同一个桌面、同一个转盘里。
 
-**当前版本 1.49.4 / versionCode 81** · 包名 `io.github.xejohv.libreraclassic` ·
+**当前版本 1.50 / versionCode 82** · 包名 `io.github.xejohv.libreraclassic` ·
 [下载](https://github.com/xejohv/LibreraClassic/releases/latest) ·
 [版本变化](./docs/CHANGELOG.md) · [完整重建与排障](./docs/DEPLOY.md)
 
@@ -12,11 +12,11 @@
 
 | 规格 | 文件 | 内容 | 大小 |
 | --- | --- | --- | --- |
-| 完整 | `PodClassic-XZs-1.49.4-full.apk` | 音乐 + 阅读 + 背诵，保留 PDF，只砍 DJVU | 26.0 MiB |
-| 迷你 | `PodClassic-XZs-1.49.4-mini.apk` | 音乐 + 阅读 + 背诵，PDF / DJVU / MOBI 全砍 | 23.4 MiB |
-| 纯音乐 | `PodClassic-XZs-1.49.4-music.apk` | 只有音乐 | 1.6 MiB |
-| 音乐+阅读 | `PodClassic-XZs-1.49.4-reader.apk` | 音乐 + 阅读，保留 PDF，无背诵 | 7.9 MiB |
-| 音乐+背诵 | `PodClassic-XZs-1.49.4-anki.apk` | 音乐 + 背诵，无阅读 | 19.8 MiB |
+| 完整 | `PodClassic-XZs-1.50-full.apk` | 音乐 + 故事 + 阅读 + 背诵，保留 PDF，只砍 DJVU | 26.0 MiB |
+| 迷你 | `PodClassic-XZs-1.50-mini.apk` | 音乐 + 故事 + 阅读 + 背诵，PDF / DJVU / MOBI 全砍 | 23.4 MiB |
+| 纯音乐 | `PodClassic-XZs-1.50-music.apk` | 只有音乐与故事 | 1.6 MiB |
+| 音乐+阅读 | `PodClassic-XZs-1.50-reader.apk` | 音乐 + 故事 + 阅读，保留 PDF，无背诵 | 7.9 MiB |
+| 音乐+背诵 | `PodClassic-XZs-1.50-anki.apk` | 音乐 + 故事 + 背诵，无阅读 | 19.8 MiB |
 
 版本编号 `vYYYY.MMDD.NN`：构建日期 + 当天序号，按名称排序即时间顺序。旧的 `1.x` 只作对照保留。
 
@@ -38,6 +38,13 @@
 - 长按中央键收藏；随机 / 单曲 / 顺序 / 全部循环从右上角切换；CoverFlow 可左右转专辑。
 - LRC 歌词、睡眠定时、均衡器、AGC、胆机音效、DC 相位线性器。
 - 切歌震动只给手动操作，自动播完续下一首不震。
+
+### 故事
+
+- 侧栏第二项。音频按「系列 / 卷 / 集」丢进卡上 `Stories/凯叔讲故事`，书架自己出来。
+- 目录有几层就走几层；集直接摆在系列目录的平铺结构也能读，旁边的 `_花絮` 排在本层曲目之后。
+- 点任意一集，队列是整个系列（跨卷），一集接一集往下走，整套播完停下，不循环。
+- 第一行「继续」回到上次那一集。库根放 `.nomedia`，几千集不会漏进音乐页。
 
 ### 阅读（内建 Librera Reader）
 
@@ -69,8 +76,8 @@
 
 ### 附加程序与设置
 
-- 侧栏：音乐 / 照片 / 视频 / 文件 / 附加程序 / 设置。
-- 附加程序：游戏（俄罗斯方块、贪吃蛇、飞机大战、打砖块、数独、扫雷）、录音、阅读、背诵、相机、蓝牙、主题。
+- 侧栏：音乐 / 故事 / 照片 / 视频 / 附加程序 / 设置。
+- 附加程序：游戏（俄罗斯方块、贪吃蛇、飞机大战、打砖块、数独、扫雷）、录音、阅读、背诵、相机、蓝牙、主题、文件。
 - 设置分组：播放与显示 / 音效 / 录音 / 外观与操作 / 系统。
 - 「关于本机」只读，版本行连点 6 次进系统设置；「资源监视器」固定八行，按中心键重读；「结束阅读进程」右侧实时显示 `:reader` 状态。
 
@@ -79,6 +86,7 @@
 | 路径 | 内容 |
 | --- | --- |
 | `Download/Books` | 书库 |
+| `Stories/凯叔讲故事` | 故事库（TF 卡或内置存储的同名目录，可多层） |
 | `Music/` | 音乐，插线直接拷 |
 | `Recordings/` | 录音 |
 | `.PodClassicTrash/` | 删书回收站，保留 7 天 |
@@ -92,6 +100,7 @@
 
 - **Look.** Gold body, black click wheel, four body themes, one-line title bar (time / playback / battery; red `!` when the accessibility service drops). No status or navigation bar anywhere; the app *is* the launcher.
 - **Music.** Wheel for previous / next / seek, centre for play-pause, MENU for the menu. Volume is drawn on the progress bar itself and falls back after 2 s. LRC lyrics, sleep timer, equalizer, AGC, tube-amp and DC phase linearizer, CoverFlow. Haptics only on manual track changes.
+- **Stories.** Second item on the menu. Put audio under `Stories/凯叔讲故事` on the SD card as series / volume / track and the shelf builds itself — any depth, flat series included. Tapping a track queues the whole series across volumes, advancing one at a time and stopping at the end. The first row resumes the last episode. A `.nomedia` in the library root keeps thousands of episodes out of the music side.
 - **Reading** (built-in Librera Reader, own process `:reader`). Wood-shelf library opening on Recent; books are imported from `Download` into `Download/Books`. Five paper colours; PDF / DjVu / comics keep their original colour and only the margin follows the paper. Single-finger paging only in two narrow edge strips, two-finger zoom with snap-back. Swipe a margin vertically: brightness on the left, text size on the right — the hint is one line of white text (`78%`, `Aa 15`), with no plate behind it.
 - **Study** (built-in AnkiDroid 2.25.3, own process `:anki`). Fully offline: accounts, sync, shared decks, add-ons, widgets, crash reporting and update checks are gone. A 20-deck Japanese JLPT set with 27,100 media files ships preloaded, with audio on both card sides. Drawer keeps Decks / Stats / Back to music / Settings; Settings has two pages. Music pauses on entry, and the keyboard switches to Japanese kana automatically (needs `WRITE_SECURE_SETTINGS`).
 - **Shutter key.** Half press does nothing. Full press toggles music ↔ the last book page. On the lock screen: short press play-pause, long press next track.
@@ -105,6 +114,7 @@
 
 - **外観。** ゴールドのボディに黒いクリックホイール、4 色の本体テーマ。1 行のタイトルバー（時刻・再生状態・電池。アクセシビリティサービスが切れると赤い「!」）。ステータスバーとナビゲーションバーは常に非表示で、このアプリ自体がホーム画面です。
 - **音楽。** ホイールで前曲・次曲・早送り、中央で再生／一時停止、MENU でメニュー。音量は進行バー自体に描画され、2 秒で経過時間に戻ります。LRC 歌詞、スリープタイマー、イコライザー、AGC、真空管シミュレーター、DC 位相リニアライザー、CoverFlow。触覚フィードバックは手動で曲を変えたときだけです。
+- **物語。** メニューの 2 番目。SD カードの `Stories/凯叔讲故事` にシリーズ／巻／話の階層で音声を置くと、本棚が自動で並びます（階層は何段でも可、平置きも可）。どの話を押してもキューはシリーズ全体（巻をまたぐ）で、1 話ずつ進み、最後で停止。先頭の「続きから」で前回の話へ。ライブラリ直下の `.nomedia` により、数千話が音楽側に混ざりません。
 - **読書**（Librera Reader 内蔵、独立プロセス `:reader`）。木目調の本棚で、開くと「最近」から。書籍は `Download` から `Download/Books` へ取り込みます。用紙色は 5 種類、PDF・DjVu・コミックは本文を元の色のまま表示し、余白だけ用紙色に合わせます。ページ送りは左右の細い端のみ、拡大は 2 本指で自動スナップ。左右の端を上下になぞると、左は明るさ、右は文字サイズ。表示は白い一行（`78%`、`Aa 15`）だけで、下地は付けません。
 - **暗記**（AnkiDroid 2.25.3 内蔵、独立プロセス `:anki`）。完全オフライン：アカウント、同期、共有デッキ、アドオン、ウィジェット、クラッシュ送信、更新確認は削除済みです。「日语 JLPT 10k 词汇」20 デッキ・メディア 27,100 ファイルをプリインストールし、表裏の両方に再生ボタンがあります。ドロワーは 4 項目、設定は 2 ページのみ。暗記に入ると音楽は自動で一時停止し、キーボードは日本語かなに切り替わります（`WRITE_SECURE_SETTINGS` が必要）。
 - **シャッターキー。** 半押しは無効。全押しで音楽 ↔ 最後に読んでいたページ。ロック画面では短押しで再生／一時停止、長押しで次の曲。
@@ -131,7 +141,7 @@ powershell -ExecutionPolicy Bypass -File deploy.ps1
 不用脚本就一行（Windows PowerShell，`dist\` 换成你放 APK 的目录）：
 
 ```powershell
-adb install -r dist\PodClassic-XZs-1.49.4-full.apk; adb shell pm grant io.github.xejohv.libreraclassic android.permission.WRITE_SECURE_SETTINGS; adb shell settings put secure enabled_accessibility_services io.github.xejohv.libreraclassic/io.github.xejohv.podclassicxzs.gestures.GestureService; adb shell settings put secure accessibility_enabled 1; adb shell ime set com.sonyericsson.textinput.chinese/.glue.InputMethodServiceGlue
+adb install -r dist\PodClassic-XZs-1.50-full.apk; adb shell pm grant io.github.xejohv.libreraclassic android.permission.WRITE_SECURE_SETTINGS; adb shell settings put secure enabled_accessibility_services io.github.xejohv.libreraclassic/io.github.xejohv.podclassicxzs.gestures.GestureService; adb shell settings put secure accessibility_enabled 1; adb shell ime set com.sonyericsson.textinput.chinese/.glue.InputMethodServiceGlue
 ```
 
 每次覆盖安装后无障碍绑定会被系统清空（标题栏出现红色「!」），重跑上面这段即可。
